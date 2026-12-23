@@ -787,7 +787,7 @@
       </nav>
       <div class="nav-actions">
         <a href="#report" class="btn btn-blue">Report Hate</a>
-        <a href="#donate" class="btn btn-outline-white">Donate</a>
+        <a href="https://ko-fi.com/stopsomalihate" target="_blank" rel="noopener" class="btn btn-outline-white">Donate</a>
       </div>
     </div>
   </header>
@@ -1028,7 +1028,7 @@
         </div>
 
         <div class="note-box">
-          <div class="privacy-badge">100% Private: Nothing you type is sent or saved on this site</div>
+          <div class="privacy-badge">100% Private: Your notes are not sent or saved by this site</div>
           <h3 style="font-family: var(--font-display); font-size: 1.75rem; text-transform: uppercase; margin-bottom: 0.5rem;">
             Write Down What Happened
           </h3>
@@ -1114,15 +1114,55 @@
         </div>
 
         <div class="rights-card" id="donate">
-          <h3>Support &amp; Donations</h3>
-          <p>Donations to this page are not open yet, and no money is collected here. Please support verified local legal aid clinics and community defense groups directly.</p>
+          <h3>Support &amp; Contributions</h3>
+          <p style="margin-bottom:1.15rem;">Help keep this resource hub running. Contributions support hosting and community outreach and are not tax-deductible.</p>
+          <a href="https://ko-fi.com/stopsomalihate" target="_blank" rel="noopener" class="btn btn-blue">Support on Ko-fi</a>
         </div>
       </div>
     </div>
   </section>
 
   <!-- Footer -->
-  <footer>
+  <section class="section-white" id="updates">
+  <div class="container">
+    <div class="section-header">
+      <h2>Get Updates</h2>
+      <p>Leave your email to hear about new alerts and resources. We save only your email address, using Supabase.</p>
+    </div>
+    <form id="signup" style="max-width:480px">
+      <div class="form-group">
+        <label for="signup-email">Email address</label>
+        <input type="email" id="signup-email" class="form-control" maxlength="254" autocomplete="email" required>
+      </div>
+      <button type="submit" class="btn btn-dark">Sign Up</button>
+      <p id="signup-msg" role="status"></p>
+    </form>
+  </div>
+</section>
+<script>
+  document.getElementById('signup').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const form = e.target, msg = document.getElementById('signup-msg');
+    msg.textContent = 'Saving...';
+    try {
+      const res = await fetch('https://mlhllumwqccdgyzdkbel.supabase.co/rest/v1/signups', {
+        method: 'POST',
+        headers: {
+          apikey: 'sb_publishable_kTNFrCaCLNhL-zcqaJ6LIQ_1rqK4yLy',
+          'Content-Type': 'application/json',
+          Prefer: 'return=minimal'
+        },
+        body: JSON.stringify({ email: document.getElementById('signup-email').value.trim().toLowerCase() })
+      });
+      if (!res.ok && res.status !== 409) throw new Error(res.status);
+      form.reset();
+      msg.textContent = 'Thank you. You are on the list.';
+    } catch {
+      msg.textContent = 'That did not save. Please try again later.';
+    }
+  });
+</script>
+<footer>
     <div class="footer-grid">
       <div>
         <div class="brand" style="color: #fff; margin-bottom: 0.75rem;">
@@ -1199,5 +1239,15 @@
     }
   </script>
 
+<script src="https://storage.ko-fi.com/cdn/scripts/overlay-widget.js"></script>
+<script>
+  if (window.kofiWidgetOverlay) kofiWidgetOverlay.draw('stopsomalihate', {
+    'type': 'floating-chat',
+    'floating-chat.donateButton.text': 'Support Us',
+    'floating-chat.donateButton.background-color': '#7cc8ff',
+    'floating-chat.donateButton.text-color': '#000000'
+  });
+</script>
+<style>@media (max-width:860px){.floatingchat-container-wrap,.floatingchat-container-wrap-mobi{bottom:80px!important}}</style>
 </body>
 </html>
