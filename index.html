@@ -1089,7 +1089,7 @@
           <div class="form-group" style="margin-top:1.25rem; border-top:1px solid #ccc; padding-top:1rem;">
             <label style="display:flex; gap:0.6rem; align-items:flex-start; font-weight:400;">
               <input type="checkbox" id="report-consent" style="margin-top:0.35rem;">
-              <span>I agree to send these details to Stop Somali Hate, where they will be stored in our database (Supabase). This is not a report to police or a civil rights agency. Leave out names and contact details you do not want stored.</span>
+              <span>I agree to send these details to Stop Somali Hate, where they will be stored in our database (Supabase). This is not a report to police or a civil rights agency. Leave out names and contact details you do not want stored. <a href="#privacy"><u>Read the privacy notice.</u></a></span>
             </label>
           </div>
           <button type="button" class="btn btn-dark" style="width: 100%;" onclick="submitReport(this)">Submit Report</button>
@@ -1223,6 +1223,15 @@
     }
   }
 </script>
+<section class="section-white" id="privacy">
+  <div class="container" style="max-width:760px">
+    <h2>Privacy Notice</h2>
+    <p><strong>What we store.</strong> If you press Submit Report, we store the details you entered and the time you sent them. If you sign up for updates, we store your email address. Our database is hosted by Supabase. Copy My Notes does not send anything to us.</p>
+    <p><strong>Who can read reports.</strong> The people who run Stop Somali Hate. Reports are not shown to the public. We may have to disclose information if the law requires it.</p>
+    <p><strong>How long we keep them.</strong> We delete incident reports within 12 months. We keep your email address until you ask us to remove it.</p>
+    <p><strong>How to ask for deletion.</strong> Email <a href="mailto:info@stopsomalihate.org"><u>info@stopsomalihate.org</u></a>. For a report, include the approximate date you sent it and enough detail for us to find it.</p>
+  </div>
+</section>
 <footer>
     <div class="footer-grid">
       <div>
