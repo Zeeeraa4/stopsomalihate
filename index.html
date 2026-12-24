@@ -865,7 +865,7 @@
       <div class="action-card">
         <div>
           <h3>Report Hate</h3>
-          <p>Connect directly with state civil rights hotlines in Washington, Minnesota, and Ohio, or use our private note tool to record details safely.</p>
+          <p>Connect directly with state civil rights hotlines in Washington, Minnesota, and Ohio, or use our note tool to record details and choose whether to send them.</p>
         </div>
         <a href="#report" class="btn btn-blue">Find Hotlines &amp; Log Notes</a>
       </div>
@@ -1041,7 +1041,7 @@
         </div>
 
         <div class="note-box">
-          <div class="privacy-badge">100% Private: Your notes are not sent or saved by this site</div>
+          <div class="privacy-badge">Copy keeps your notes on your device. Submit Report sends them to us</div>
           <h3 style="font-family: var(--font-display); font-size: 1.75rem; text-transform: uppercase; margin-bottom: 0.5rem;">
             Write Down What Happened
           </h3>
@@ -1086,6 +1086,14 @@
           <button type="button" class="btn btn-blue" style="width: 100%;" onclick="copyIncidentNotes(this)">
             Copy My Notes to Clipboard
           </button>
+          <div class="form-group" style="margin-top:1.25rem; border-top:1px solid #ccc; padding-top:1rem;">
+            <label style="display:flex; gap:0.6rem; align-items:flex-start; font-weight:400;">
+              <input type="checkbox" id="report-consent" style="margin-top:0.35rem;">
+              <span>I agree to send these details to Stop Somali Hate, where they will be stored in our database (Supabase). This is not a report to police or a civil rights agency. Leave out names and contact details you do not want stored.</span>
+            </label>
+          </div>
+          <button type="button" class="btn btn-dark" style="width: 100%;" onclick="submitReport(this)">Submit Report</button>
+          <p id="report-msg" role="status" style="margin-top:0.6rem; font-weight:700;"></p>
           <p style="margin-top: 0.85rem; font-size: 0.88rem; color: #4a4a4a; text-align: center;">
             Need to send photos, video, or press tips directly? Email
             <a href="mailto:info@stopsomalihate.org" style="color: #0b5cad; text-decoration: underline;">info@stopsomalihate.org</a>
@@ -1144,7 +1152,7 @@
   <div class="container">
     <div class="section-header">
       <h2>Get Updates</h2>
-      <p>Leave your email to hear about new alerts and resources. We save only your email address, using Supabase.</p>
+      <p>Leave your email to hear about new alerts and resources. This form saves only your email address, using Supabase.</p>
     </div>
     <form id="signup" style="max-width:480px">
       <div class="form-group">
@@ -1178,6 +1186,42 @@
       msg.textContent = 'That did not save. Please try again later.';
     }
   });
+</script>
+<script>
+  async function submitReport(btn) {
+    const msg = document.getElementById('report-msg');
+    const val = (id) => document.getElementById(id).value.trim() || null;
+    const consent = document.getElementById('report-consent');
+    if (!val('incident-details')) { msg.textContent = 'Please describe what happened.'; return; }
+    if (!consent.checked) { msg.textContent = 'Please tick the consent box to submit.'; return; }
+    btn.disabled = true;
+    msg.textContent = 'Sending...';
+    try {
+      const res = await fetch('https://mlhllumwqccdgyzdkbel.supabase.co/rest/v1/incident_reports', {
+        method: 'POST',
+        headers: {
+          apikey: 'sb_publishable_kTNFrCaCLNhL-zcqaJ6LIQ_1rqK4yLy',
+          'Content-Type': 'application/json',
+          Prefer: 'return=minimal'
+        },
+        body: JSON.stringify({
+          incident_when: val('incident-when'),
+          incident_where: val('incident-where'),
+          incident_types: Array.from(document.querySelectorAll('#incident-types input:checked'), (el) => el.value),
+          incident_details: val('incident-details'),
+          incident_evidence: val('incident-evidence')
+        })
+      });
+      if (!res.ok) throw new Error(res.status);
+      ['incident-when', 'incident-where', 'incident-details', 'incident-evidence'].forEach((id) => { document.getElementById(id).value = ''; });
+      document.querySelectorAll('#incident-types input, #report-consent').forEach((el) => { el.checked = false; });
+      msg.textContent = 'Your report was received. If you are in danger, call 911.';
+    } catch {
+      msg.textContent = 'Your report was not sent. Your text is still here, so you can copy it and try again later.';
+    } finally {
+      btn.disabled = false;
+    }
+  }
 </script>
 <footer>
     <div class="footer-grid">
